@@ -1,0 +1,43 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div>
+      <a href="/" class="logo">Ember &amp; Clay</a>
+      <p>Handmade home accessories, shaped slowly and made to be lived with.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="/store">All products</a></li>
+        <li><a href="/store#bowls">Bowls</a></li>
+        <li><a href="/store#vases">Vases</a></li>
+        <li><a href="/store#lamps">Lamps</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="/#about">Our story</a></li>
+        <li><a href="/#process">How it's made</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container bottom">© {year} Ember &amp; Clay. All pieces handmade.</div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: var(--sand); padding: 4rem 0 2rem; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
+  .logo { font-family: var(--serif); font-size: 1.5rem; text-decoration: none; color: var(--cream); }
+  p { color: rgba(233, 223, 209, 0.7); max-width: 34ch; margin-top: 0.75rem; }
+  h4 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 1rem; color: var(--cream); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  a { text-decoration: none; color: rgba(233, 223, 209, 0.8); }
+  a:hover { color: var(--cream); }
+  .bottom { border-top: 1px solid rgba(233, 223, 209, 0.15); margin-top: 3rem; padding-top: 1.5rem; font-size: 0.85rem; color: rgba(233, 223, 209, 0.55); }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } .grid > div:first-child { grid-column: 1 / -1; } }
+</style>

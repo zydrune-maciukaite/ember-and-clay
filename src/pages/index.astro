@@ -1,0 +1,255 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { categories } from "../data/categories";
+
+const steps = [
+  { n: "01", title: "Shaped by hand", text: "Every piece starts as a lump of local stoneware, thrown on the wheel or hand-built in our studio." },
+  { n: "02", title: "Glazed in small batches", text: "We mix our own glazes, so no two bowls or vases are ever quite the same." },
+  { n: "03", title: "Fired & finished", text: "A slow kiln firing gives each piece its strength, depth of colour and quiet character." },
+];
+
+const reviews = [
+  { quote: "The bowl is even more beautiful in person. You can feel the fingerprints of the maker.", name: "Laura M." },
+  { quote: "My trinket tray lives by the door and catches my keys every day. Small joy, every time.", name: "Tomas K." },
+  { quote: "The lamp gives off the warmest light. Packaging was lovely and plastic free.", name: "Ieva R." },
+];
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Handmade in small batches</span>
+        <h1>Objects for a <em>slower</em>, softer home.</h1>
+        <p class="lead">
+          Bowls, trinket trays, vases and lamps, shaped by hand from clay and fired with care. Made to be used, loved and
+          passed on.
+        </p>
+        <div class="actions">
+          <a href="/store" class="btn btn-primary">Shop the collection →</a>
+          <a href="#about" class="btn btn-ghost">Our story</a>
+        </div>
+        <ul class="perks">
+          <li>Free shipping over €60</li>
+          <li>Each piece one of a kind</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="shape vase"></div>
+        <div class="shape bowl"></div>
+        <div class="shape tray"></div>
+        <div class="sun"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="collections">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Collections</span>
+          <h2>Find your next favourite piece</h2>
+        </div>
+        <a href="/store" class="link">View all →</a>
+      </div>
+      <div class="cat-grid">
+        {categories.map((c) => (
+          <a href={`/store#${c.slug}`} class="cat">
+            <div class="cat-img vessel" style={`background:${c.swatch}`} />
+            <h3>{c.name}</h3>
+            <p>{c.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-art vessel" aria-hidden="true">
+        <div class="shape vase tall"></div>
+      </div>
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Made by hand, not by machine.</h2>
+        <p class="lead">
+          Ember &amp; Clay began at a kitchen table with a second-hand wheel and a love for imperfect things. Today we are a
+          tiny studio making pieces that bring warmth and calm into everyday spaces.
+        </p>
+        <p class="lead">
+          We believe in buying less and choosing well, in objects that carry the mark of the hands that made them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process">
+    <div class="container">
+      <span class="eyebrow">How it's made</span>
+      <h2>From clay to your shelf</h2>
+      <div class="steps">
+        {steps.map((s) => (
+          <div class="step">
+            <span class="num">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section reviews">
+    <div class="container">
+      <span class="eyebrow">Kind words</span>
+      <h2>Loved in homes everywhere</h2>
+      <div class="review-grid">
+        {reviews.map((r) => (
+          <figure>
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{r.quote}”</blockquote>
+            <figcaption>— {r.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="eyebrow">Stay in touch</span>
+          <h2>Be first to see new kiln drops.</h2>
+          <p>New pieces sell out fast. Join the list for early access and studio notes, once a month.</p>
+        </div>
+        <form class="signup" onsubmit="event.preventDefault(); this.innerHTML = '<p>Thank you! You are on the list.</p>';">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" required placeholder="you@example.com" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .hero { padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+  h1 em { color: var(--clay); font-style: italic; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 2rem 0 2.25rem; }
+  .perks { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+  .perks li::before { content: "✓"; color: var(--sage); margin-right: 0.5rem; font-weight: 700; }
+
+  .hero-art { position: relative; aspect-ratio: 1; max-width: 520px; justify-self: end; width: 100%; }
+  .sun { position: absolute; inset: 4% 11% 20% 11%; border-radius: 50%; background: var(--sand); z-index: 0; }
+  .shape { position: absolute; z-index: 1; box-shadow: inset -18px -14px 40px rgba(0, 0, 0, 0.12), 0 24px 40px -20px rgba(43, 36, 32, 0.35); }
+  .vase {
+    width: 34%;
+    height: 62%;
+    left: 22%;
+    bottom: 14%;
+    background: linear-gradient(160deg, #c2cbb6, #8a9a7b);
+    border-radius: 42% 42% 30% 30% / 22% 22% 18% 18%;
+  }
+  .vase::before {
+    content: "";
+    position: absolute;
+    top: -9%;
+    left: 30%;
+    width: 40%;
+    height: 14%;
+    background: inherit;
+    border-radius: 8px 8px 0 0;
+  }
+  .bowl {
+    width: 44%;
+    height: 24%;
+    right: 6%;
+    bottom: 14%;
+    background: linear-gradient(170deg, #d9b8a0, #b5654a);
+    border-radius: 6px 6px 50% 50% / 6px 6px 100% 100%;
+  }
+  .tray {
+    width: 30%;
+    height: 7%;
+    left: 4%;
+    bottom: 10%;
+    background: linear-gradient(170deg, #efe3cf, #d3a86b);
+    border-radius: 50%;
+  }
+
+  /* Section head */
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2.5rem; }
+  .section-head h2 { margin: 0; }
+  .link { color: var(--clay-dark); font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  /* Categories */
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .cat { text-decoration: none; }
+  .cat-img { aspect-ratio: 3 / 4; margin-bottom: 1rem; transition: transform 0.35s; }
+  .cat:hover .cat-img { transform: translateY(-6px); }
+  .cat p { color: var(--muted); font-size: 0.95rem; }
+
+  /* About */
+  .about { background: var(--sand); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .about-art { aspect-ratio: 4 / 5; background: linear-gradient(170deg, #efe3cf, #d9b8a0); }
+  .about-art .tall { left: 30%; width: 40%; height: 60%; bottom: 15%; background: linear-gradient(160deg, #d9b8a0, #b5654a); }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+  .step { border-top: 1.5px solid var(--ink); padding-top: 1.5rem; }
+  .num { font-family: var(--serif); font-size: 2.5rem; color: var(--clay); display: block; margin-bottom: 0.75rem; }
+  .step p { color: var(--muted); }
+
+  /* Reviews */
+  .reviews { background: #efe7dc; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  figure { margin: 0; background: var(--cream); padding: 2rem; border-radius: var(--radius); }
+  .stars { color: var(--clay); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  blockquote { margin: 0 0 1.25rem; font-family: var(--serif); font-size: 1.15rem; line-height: 1.45; }
+  figcaption { color: var(--muted); font-size: 0.9rem; }
+
+  /* CTA */
+  .cta {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: calc(var(--radius) * 1.5);
+    padding: clamp(2rem, 6vw, 4rem);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .cta p { color: rgba(246, 241, 234, 0.75); margin: 0; }
+  .cta .eyebrow { color: #e0a58e; }
+  .signup { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .signup input {
+    flex: 1 1 220px;
+    padding: 0.9rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(246, 241, 234, 0.3);
+    background: transparent;
+    color: var(--cream);
+    font: inherit;
+  }
+  .signup input::placeholder { color: rgba(246, 241, 234, 0.5); }
+  .signup .btn { background: var(--clay); border-color: var(--clay); }
+  .signup .btn:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .cta { grid-template-columns: 1fr; }
+    .hero-art { justify-self: center; max-width: 420px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps, .review-grid { grid-template-columns: 1fr; }
+  }
+</style>

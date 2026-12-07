@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { categories } from "../data/categories";
+import { products } from "../data/products";
+
+const hasProducts = products.length > 0;
+---
+
+<Layout title="Store — Ember & Clay" description="Shop handmade bowls, trinket trays, vases and lamps.">
+  <section class="store-hero">
+    <div class="container">
+      <span class="eyebrow">The Store</span>
+      <h1>Shop handmade pieces</h1>
+      <p class="lead">Every item is made by hand in small batches. When it's gone, it's gone.</p>
+      <nav class="filters" aria-label="Categories">
+        <a href="#all" class="chip">All</a>
+        {categories.map((c) => <a href={`#${c.slug}`} class="chip">{c.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section products" id="all">
+    <div class="container">
+      {
+        hasProducts ? (
+          categories.map((c) => {
+            const items = products.filter((p) => p.category === c.slug);
+            return (
+              items.length > 0 && (
+                <div class="group" id={c.slug}>
+                  <h2>{c.name}</h2>
+                  <div class="grid">
+                    {items.map((p) => (
+                      <ProductCard product={p} />
+                    ))}
+                  </div>
+                </div>
+              )
+            );
+          })
+        ) : (
+          <div class="empty">
+            <div class="empty-art vessel" aria-hidden="true" />
+            <h2>Fresh from the kiln, soon.</h2>
+            <p class="lead">
+              Our first collection is being glazed and photographed right now. Check back shortly, or join the list to hear
+              the moment it drops.
+            </p>
+            <a href="/#contact" class="btn btn-primary">Notify me</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .store-hero { padding: clamp(3rem, 7vw, 5rem) 0 2rem; border-bottom: 1px solid rgba(43, 36, 32, 0.08); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .chip {
+    text-decoration: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(43, 36, 32, 0.2);
+    font-size: 0.9rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .chip:hover { border-color: var(--ink); background: var(--sand); }
+
+  .group { margin-bottom: 4rem; scroll-margin-top: 100px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem 1.5rem; margin-top: 1.5rem; }
+
+  .empty { text-align: center; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+  .empty .lead { margin-inline: auto; }
+  .empty-art {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #d9b8a0, #b5654a);
+    margin-bottom: 2rem;
+  }
+</style>
